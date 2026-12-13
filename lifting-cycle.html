@@ -1,0 +1,911 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>14-Day Lifting Cycle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky session tabs; each session is its own view (hash route) with a hero and a grid of exercise cards; analysis lives on its own view. */
+:root{
+  --bg:#f2f3f1; --surface:#ffffff; --ink:#1b2025; --muted:#5a636b; --line:#dadfdb;
+  --push:#2b5b8e; --push-soft:#e2ebf5; --pull:#7d4b1f; --pull-soft:#f3eadf;
+  --ok:#2e7a4a; --ok-soft:#e1f0e6; --warn:#8a6900; --warn-soft:#f6eecd; --rest:#eaece9;
+  --figbg1:#fbfbfa; --figbg2:#eef0ed; --skin:#e1e5e1; --skin-edge:#cfd5d0; --m0:#c9d0ca; --m0b:#bcc4be;
+  --hitA:#f0623f; --hitB:#b8261b; --hit:#d63d2c; --secA:#f8cdbf; --secB:#eba08b; --sec:#f0b19f;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131619; --surface:#1b1f23; --ink:#e7eaec; --muted:#9aa3ab; --line:#2d343a;
+  --push:#82b2e6; --push-soft:#1c2b3b; --pull:#e2aa74; --pull-soft:#322519;
+  --ok:#6cc792; --ok-soft:#17301f; --warn:#e2c35a; --warn-soft:#322a10; --rest:#20252a;
+  --figbg1:#20262b; --figbg2:#171b1f; --skin:#2b3237; --skin-edge:#3a434a; --m0:#3c454c; --m0b:#465058;
+  --hitA:#ff7a57; --hitB:#d23a28; --hit:#ff6a4d; --secA:#7d4436; --secB:#5f3128; --sec:#6e3a2f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131619; --surface:#1b1f23; --ink:#e7eaec; --muted:#9aa3ab; --line:#2d343a;
+  --push:#82b2e6; --push-soft:#1c2b3b; --pull:#e2aa74; --pull-soft:#322519;
+  --ok:#6cc792; --ok-soft:#17301f; --warn:#e2c35a; --warn-soft:#322a10; --rest:#20252a;
+  --figbg1:#20262b; --figbg2:#171b1f; --skin:#2b3237; --skin-edge:#3a434a; --m0:#3c454c; --m0b:#465058;
+  --hitA:#ff7a57; --hitB:#d23a28; --hit:#ff6a4d; --secA:#7d4436; --secB:#5f3128; --sec:#6e3a2f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);text-transform:uppercase}
+h2{font-size:1.8rem;text-transform:uppercase}
+h3{font-size:1.3rem}
+p{margin:0;max-width:70ch}
+a{color:var(--push)}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);font-size:1.02rem}
+.note{font-size:.84rem;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--push);outline-offset:2px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.03em;padding:5px 12px;border-radius:4px;border:1px solid transparent}
+.nav a:hover{background:var(--rest)}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--surface)}
+.nav a.push{color:var(--push)} .nav a.pull{color:var(--pull)}
+.nav a.push[aria-current="page"]{background:var(--push);color:var(--surface)}
+.nav a.pull[aria-current="page"]{background:var(--pull);color:var(--surface)}
+.nav .sep{flex:none;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 4px 0 10px}
+
+.view{padding-block:32px 0;display:flex;flex-direction:column;gap:40px}
+section{display:flex;flex-direction:column;gap:16px}
+.rules{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.rules li{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:4px 10px;font-size:.85rem}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .wk{grid-column:1/-1;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.day{border-radius:4px;padding:8px 7px;min-height:72px;display:flex;flex-direction:column;gap:2px;min-width:0;text-decoration:none;color:var(--ink)}
+.day .d{font-family:var(--f-mono);font-size:.68rem;color:var(--muted)}
+.day .s{font-family:var(--f-display);font-weight:700;font-size:1.4rem;line-height:1}
+.day .f{font-size:.72rem;line-height:1.25;overflow-wrap:anywhere}
+a.day:hover{outline:2px solid var(--line)}
+.day.push{background:var(--push-soft)} .day.push .s{color:var(--push)}
+.day.pull{background:var(--pull-soft)} .day.pull .s{color:var(--pull)}
+.day.rest{background:var(--rest)} .day.rest .s{color:var(--muted);font-size:1rem}
+
+/* session hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--fam);border-radius:6px;padding:24px}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.push{--fam:var(--push);--fam-soft:var(--push-soft)} .pull{--fam:var(--pull);--fam-soft:var(--pull-soft)}
+.hero .code{font-family:var(--f-display);font-weight:700;font-size:clamp(4rem,10vw,6.5rem);line-height:.85;color:var(--fam)}
+.hero .left{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stats{display:flex;gap:24px;flex-wrap:wrap}
+.stat .v{font-family:var(--f-display);font-weight:700;font-size:1.9rem;line-height:1}
+.stat .k{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hero .figwrap{display:flex;flex-direction:column;gap:6px}
+
+/* exercise cards */
+/* one vertical card per row, sized for a phone; centered column on wide screens */
+.exgrid{display:flex;flex-direction:column;gap:16px;max-width:680px;width:100%;margin:0 auto}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.ex h3{font-size:1.45rem}
+.ex .ex-n{font-size:2.4rem}
+.pager{max-width:680px;width:100%;margin:0 auto}
+/* view switcher: swipe carousel on phones, 3 views side by side on wide screens */
+.views{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vbar{display:flex;align-items:center;gap:6px}
+.vtabs{display:flex;flex:1;min-width:0;background:var(--rest);border-radius:6px;padding:3px;gap:3px}
+.vtabs button{flex:1;min-width:0;border:0;background:transparent;font-family:var(--f-mono);font-weight:500;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 4px;border-radius:4px;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:6px}
+.vtabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.vtabs .dot{width:7px;height:7px;border-radius:50%;background:var(--fam,var(--ink));flex:none}
+.vnav{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:36px;height:36px;border-radius:6px;font-size:1.2rem;line-height:1;cursor:pointer}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;background:radial-gradient(ellipse 70% 60% at 50% 45%,var(--figbg1),var(--figbg2));overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 8px}
+.slide svg{display:block;height:min(52vh,400px);width:auto;max-width:100%}
+.slide .cap{display:none;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (min-width:720px){.vbar{display:none}.track{overflow-x:visible}.slide{flex-basis:33.333%}.slide .cap{display:block}.slide svg{height:340px}}
+/* iPhone 15 Pro tuning: 393 × 852 pt, 44 pt touch targets, map sized to the small Safari viewport */
+html{-webkit-text-size-adjust:100%}
+.vtabs button{min-height:38px}
+.vnav{width:44px;height:44px}
+.slide svg{height:min(52vh,380px);height:min(55svh,380px)}
+.tw{position:relative;min-width:0}
+.zbtn{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.92}
+.zoom{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;gap:12px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.zoom[hidden]{display:none!important}
+.zbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ztitle{font-family:var(--f-display);font-weight:700;font-size:1.3rem;line-height:1.1;min-width:0}
+.zclose{flex:none;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--f-body);font-weight:600;font-size:.95rem;cursor:pointer}
+.zbody{flex:1;min-height:0;display:flex;flex-direction:column}
+.zoom .views{flex:1}
+.zoom .vbar{display:flex}
+.zoom .track{overflow-x:auto;flex:1}
+.zoom .slide{flex-basis:100%}
+.zoom .slide .cap{display:none}
+.zoom .slide svg{height:calc(100vh - 190px);height:calc(100svh - 190px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:900px}
+.zoom .zbtn{display:none}
+@media (max-width:430px){
+  .ex{padding:14px;gap:10px}
+  .ex h3{font-size:1.35rem}
+  .ex .ex-n{font-size:2.1rem}
+  .nav a{padding:10px 12px}
+  .hero .code{font-size:4rem}
+}
+@media (max-width:380px){.vnav{width:36px;height:40px}.vbar{gap:4px}.vtabs button{letter-spacing:0;font-size:.68rem;gap:4px;padding:7px 2px}.ex{padding:14px}}
+@media (max-width:719px){.hero{padding:16px}.hero .code{font-size:4.2rem}.stats{gap:18px}}
+.ex-head{display:flex;gap:12px;align-items:flex-start}
+.ex-n{font-family:var(--f-display);font-weight:700;font-size:2rem;line-height:.9;color:var(--fam);min-width:2ch}
+.ex h3{font-size:1.25rem}
+.ex-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.badge{font-family:var(--f-mono);font-size:.76rem;padding:2px 8px;border-radius:3px;background:var(--fam-soft);color:var(--ink);white-space:nowrap}
+.badge.r{background:var(--rest)}
+.badge.abs{background:var(--rest);color:var(--muted)}
+.tg{display:flex;flex-direction:column;gap:5px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:.75rem;padding:1px 9px 1px 7px;border-radius:999px;line-height:1.6;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gc);flex:none}
+.chip.p{background:color-mix(in srgb,var(--gc) 18%,var(--surface));border-color:color-mix(in srgb,var(--gc) 55%,var(--surface));font-weight:600}
+.chip.s{border-color:var(--line);color:var(--muted)}
+.chip.s::before{opacity:.45}
+.chip.none::before{display:none}
+.chip.none{color:var(--muted);padding-left:0}
+.ex-note{font-size:.82rem;background:var(--warn-soft);color:var(--ink);border-radius:4px;padding:6px 10px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager a{font-family:var(--f-display);font-weight:700;font-size:1.1rem;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 14px;color:var(--ink)}
+.pager a:hover{border-color:var(--ink)}
+
+/* figure */
+.fig{background:radial-gradient(ellipse 70% 60% at 50% 45%,var(--figbg1),var(--figbg2));border-radius:6px;padding:10px 6px 4px}
+.fig svg{display:block;width:100%;height:auto}
+.bm .sil{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1}
+.bm .n{fill:var(--m0b);stroke:var(--skin);stroke-width:1.1;stroke-linejoin:round;opacity:.55}
+.bm .m{fill:var(--m0);stroke:var(--skin);stroke-width:1.1;stroke-linejoin:round}
+.bm .m.s{fill:var(--gc);fill-opacity:.32}
+.bm .m.p{fill:var(--gc);filter:url(#glow)}
+.bm .m.d{fill:none;stroke:var(--muted);stroke-dasharray:3 2;stroke-width:1}
+.bm .m.d:not(.p):not(.s){display:none}
+.bm .m.d.s{fill:var(--gc);fill-opacity:.22;stroke:var(--gc)}
+.bm .m.d.p{fill:var(--gc);fill-opacity:.7;stroke:var(--ink)}
+/* one color per muscle group */
+:root{--c-shoulders:#ef8a2b;--c-chest:#e04848;--c-back:#2e86de;--c-biceps:#2fa35b;--c-triceps:#8e5ad6;--c-forearms:#c08a4a;
+  --c-abs:#e0b41a;--c-glutes:#e0509b;--c-quads:#13a89e;--c-hams:#5664d8;--c-calves:#b5653a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-shoulders:#ff9d45;--c-chest:#ff6464;--c-back:#4fa2f5;--c-biceps:#45c274;--c-triceps:#a879f0;--c-forearms:#d9a466;
+  --c-abs:#f5cd3a;--c-glutes:#f56bb2;--c-quads:#2cc7bb;--c-hams:#7b88f2;--c-calves:#d27f52}}
+:root[data-theme="dark"]{--c-shoulders:#ff9d45;--c-chest:#ff6464;--c-back:#4fa2f5;--c-biceps:#45c274;--c-triceps:#a879f0;--c-forearms:#d9a466;
+  --c-abs:#f5cd3a;--c-glutes:#f56bb2;--c-quads:#2cc7bb;--c-hams:#7b88f2;--c-calves:#d27f52}
+.glegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem}
+.glegend span{display:inline-flex;align-items:center;gap:6px}
+.glegend i{width:12px;height:12px;border-radius:3px;background:var(--gc);display:inline-block}
+.bm .lbl{fill:var(--muted);font-family:var(--f-mono);font-size:13px;letter-spacing:.08em}
+.bm .shadow{fill:var(--m0);opacity:.35}
+.bm .m.p{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.72}}
+@media (prefers-reduced-motion: reduce){.bm .m.p{animation:none}}
+.maplegend{display:flex;flex-wrap:wrap;gap:16px;font-size:.84rem;color:var(--muted)}
+.maplegend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+
+/* tables */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.panel table{min-width:760px}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th{font-family:var(--f-mono);font-weight:500;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{color:var(--muted);font-size:.82rem}
+.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+tr.grp td{background:var(--rest);font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.72rem;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+a.tag{font-family:var(--f-mono);font-size:.72rem;padding:0 5px;border-radius:3px;white-space:nowrap;text-decoration:none;margin-right:2px}
+a.tag.p{background:var(--push-soft);color:var(--push)} a.tag.q{background:var(--pull-soft);color:var(--pull)}
+.bar{height:8px;border-radius:2px;background:var(--push);display:inline-block;vertical-align:middle}
+.bar.b{background:var(--pull)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tbox{overflow-x:auto;min-width:0}
+ol.list,ul.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gP" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" style="stop-color:var(--hitA)"/><stop offset="1" style="stop-color:var(--hitB)"/></linearGradient>
+    <linearGradient id="gS" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" style="stop-color:var(--secA)"/><stop offset="1" style="stop-color:var(--secB)"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+</svg>
+
+<nav class="nav gut" aria-label="Pages"><div class="wrap" id="nav"></div></nav>
+
+<main class="gut"><div class="wrap">
+
+<!-- OVERVIEW -->
+<div class="view" data-view="overview">
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <div class="eyebrow">Shivam · 4 days per week · repeats every 14 days</div>
+    <h1>14-Day Lifting Cycle</h1>
+    <p class="lede">This plan has 8 different sessions. Week 1 uses A1, B1, A2, B2. Week 2 uses C1, D1, C2, D2. A and C sessions are push-type days. B and D sessions are pull-type days. Each session includes legs and 1 abs exercise. Select a session in the tabs or in the calendar to open its page.</p>
+    <ul class="rules">
+      <li>All 11 groups and every listed sub-muscle: direct work at least once in 14 days</li>
+      <li>Most groups: 2 sessions per week</li>
+      <li>Abs every session</li>
+      <li>7–8 exercises per session, including abs</li>
+      <li>20–24 working sets, about 55–61 min</li>
+      <li>No weighted dips or pull-ups. No cable lateral raises</li>
+      <li>Leg press is the main quad exercise. Hip thrusts included</li>
+    </ul>
+  </header>
+
+  <section>
+    <div class="eyebrow">Calendar</div>
+    <h2>The 14 days</h2>
+    <div class="cal" id="cal"></div>
+    <p class="note">You can move the days. Keep these 2 rules: do not train 3 days in a row, and keep at least 1 rest day between the 2 sessions that use the same letter.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">How to read the muscle maps</div>
+    <h2>Muscle maps</h2>
+    <p class="lede">Each exercise card shows the body from the front, from the left side, and from the back. The side view shows muscles that the front and back views hide, for example the side delts, obliques, glute medius, vastus lateralis and soleus.</p>
+    <p class="lede">Each muscle group has its own color. The color strength shows how the exercise trains the muscle.</p>
+    <div class="glegend" id="glegend-all"></div>
+    <div class="maplegend">
+      <span><i style="background:var(--c-back)"></i>Solid color: primary (direct) target</span>
+      <span><i style="background:var(--c-back);opacity:.35"></i>Pale color: secondary (indirect) activation</span>
+      <span><i style="border:1.5px dashed var(--muted)"></i>Dashed outline: deep muscle, under other muscles</span>
+    </div>
+    <p class="note">The maps are simplified diagrams. They show the area of each muscle, not exact anatomy.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Added for your current strength</div>
+    <h2>Pull-up and dip progression</h2>
+    <p class="lede">Your current maximum is about 3 strict pull-ups and 5 strict dips. You have no assisted machine. This plan has 2 parts: main sets that train the muscle, and short practice sets that build the skill.</p>
+    <div class="two">
+      <div class="box">
+        <h3>Why the muscles do not lose training</h3>
+        <ul class="list">
+          <li>A set of 2–5 reps that ends near failure is still a hard set for the muscle. Each main set counts as 1 direct set.</li>
+          <li>Low-rep sets give slightly less growth stimulus per set. Thus, each main block has 4 sets in place of 3.</li>
+          <li>Lats also get 3 sets of lat pulldowns every week (B2, D2). Lower chest also gets indirect work from bench press and incline bench press.</li>
+          <li>Weekly volume goes up a little: lats get 7 sets per week, and chest gets 11–12 sets per week.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Practice sets (not counted as working sets)</h3>
+        <ul class="list">
+          <li><strong>Pull-up negatives:</strong> 2 × 2 before lat pulldowns in B2 and D2. Jump or step to the top. Lower yourself slowly in 5 seconds.</li>
+          <li><strong>Dip negatives:</strong> 2 × 2 at the start of A2 and C1, after the warm-up. Start at the top. Lower yourself slowly in 5 seconds.</li>
+          <li>Thus, you practice each movement 2 times per week, not only once. Each practice block takes about 3 minutes.</li>
+          <li>Stop the practice sets well before failure. They must not cause fatigue for the main exercises.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel"><table>
+      <thead><tr><th>Stage</th><th>Pull-ups (B1, D1)</th><th>Dips (A1, C2)</th><th>Practice negatives</th><th>Move to the next stage when</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill warn">1 · now</span></td><td class="mono">4 × 2–3</td><td class="mono">4 × 3–5</td><td>Yes, 2 × 2</td><td class="t">You do 4 × 4 pull-ups, or 4 × 6 dips, in one session.</td></tr>
+        <tr><td><span class="pill warn">2</span></td><td class="mono">3 × 4–7</td><td class="mono">3 × 6–10</td><td>Yes, 2 × 2</td><td class="t">You do 3 × 8 pull-ups, or 3 × 10 dips, in one session.</td></tr>
+        <tr><td><span class="pill ok">3 · goal</span></td><td class="mono">3 × 6–12</td><td class="mono">3 × 8–15</td><td>No</td><td class="t">Above the top of the range, use a 3–4 second lowering phase and a 1 second pause.</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list">
+      <li><strong>Progress inside a stage:</strong> try to add 1 rep to 1 set each session. Pull-ups and dips each occur once per week, so expect about 1 extra rep every 1–2 weeks.</li>
+      <li><strong>If a set fails:</strong> if you cannot do 2 pull-ups or 3 dips, do 2 slow negatives for that set.</li>
+      <li><strong>Dip depth:</strong> lower yourself until your upper arms are parallel to the floor. Do not go deeper if your shoulders hurt.</li>
+      <li><strong>Optional:</strong> if you get a resistance band later, band-assisted reps are another way to build to stage 2 and stage 3.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Effort and progression</div>
+    <h2>Rules for every session</h2>
+    <ul class="list">
+      <li><strong>Warm-up:</strong> do 5 minutes of light cardio, then 2–3 lighter ramp-up sets for the first compound exercise.</li>
+      <li><strong>Effort:</strong> stop compound exercises at 1–3 RIR. Stop isolation exercises at 0–2 RIR. Stop the deadlift at 2–3 RIR. RIR means "reps in reserve": the number of reps that you can still do at the end of a set.</li>
+      <li><strong>Double progression:</strong> stay in the rep range. When all sets reach the top of the range, increase the load by about 2.5–5%.</li>
+      <li><strong>Deload:</strong> every 4th cycle (weeks 7–8), keep the same exercises but do about half of the sets.</li>
+      <li><strong>Supersets:</strong> to save about 5 minutes, do 2 non-competing small exercises back to back, then rest. Good pairs: calf raises + abs, curls + wrist curls, lateral raises + tricep work.</li>
+    </ul>
+  </section>
+</div>
+
+<div id="sessionViews"></div>
+
+<!-- ANALYSIS -->
+<div class="view" data-view="analysis" hidden>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="eyebrow">Sections B–F</div>
+    <h1>Analysis</h1>
+    <p class="lede">This page checks the plan against the rules: coverage, frequency, volume and recovery. Select a session code in a table to open that session.</p>
+  </header>
+
+  <section>
+    <div class="eyebrow">Section B</div>
+    <h2>Muscle coverage matrix</h2>
+    <p class="lede">"Direct" means that the muscle is a prime mover in the exercise. A prime mover does most of the work in the movement. Indirect activation is listed but is not counted.</p>
+    <div class="panel"><table>
+      <thead><tr><th>Sub-muscle</th><th>Direct exercise (session)</th><th class="num">Direct sessions / 14 d</th><th>Indirect only (not counted)</th><th>14-day rule</th></tr></thead>
+      <tbody id="matrix"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Section C</div>
+    <h2>Weekly frequency analysis</h2>
+    <p class="lede">The numbers show sessions with direct work for each muscle group.</p>
+    <div class="panel"><table>
+      <thead><tr><th>Muscle group</th><th>Week 1 sessions</th><th class="num">Week 1</th><th>Week 2 sessions</th><th class="num">Week 2</th><th class="num">14-day total</th></tr></thead>
+      <tbody id="freq"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Section D</div>
+    <h2>Volume analysis</h2>
+    <p class="lede">Each number is the count of direct working sets. A compound exercise adds sets to each of its prime movers. Warm-up sets and practice sets are not counted.</p>
+    <div class="panel"><table>
+      <thead><tr><th>Muscle group</th><th class="num">Week 1</th><th class="num">Week 2</th><th>Bar (Week 1 / Week 2)</th><th>Target</th><th>Notes</th></tr></thead>
+      <tbody id="vol"></tbody>
+    </table></div>
+    <div class="box">
+      <h3>How the volume is distributed</h3>
+      <ul class="list">
+        <li>Large muscles (chest, back, quads, glutes) get 9–16 direct sets per week. Most studies show good growth at 10 or more weekly sets for each muscle.</li>
+        <li>Small muscles (biceps, triceps, rear delts, calves) get 6 direct sets per week. They also get indirect work from the compound exercises.</li>
+        <li>No muscle group gets more than 8 direct sets in one session. The one exception is back in B1, with 10 sets across 3 different sub-muscles.</li>
+        <li>Week 1 has <span class="mono" id="w1tot"></span> and Week 2 has <span class="mono" id="w2tot"></span> of working sets.</li>
+        <li>Week 1 has more lower-back and chest work (deadlift, flat bench press). Week 2 has more glute work and front-delt work (hip abduction, lunges, overhead press).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Section E</div>
+    <h2>Recovery analysis</h2>
+    <div class="two">
+      <div class="box">
+        <h3>Consecutive-day pairs</h3>
+        <p>Sessions on consecutive days always pair a push-type day with a pull-type day. Thus, the muscles in the upper body do not overlap.</p>
+        <div class="tbox"><table>
+          <thead><tr><th>Pair</th><th>Possible overlap</th><th>Control</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">A1 → B1</td><td>Leg press, then deadlift (quads, glutes)</td><td class="t">Deadlift stays at 3 sets with 2–3 RIR.</td></tr>
+            <tr><td class="mono">A2 → B2</td><td>Leg press, then RDL and hip thrusts (glutes)</td><td class="t">A2 leg press is lighter (12–15 reps).</td></tr>
+            <tr><td class="mono">C1 → D1</td><td>Hip abduction, then hip thrusts</td><td class="t">Different glute sub-muscles (medius vs. maximus).</td></tr>
+            <tr><td class="mono">C2 → D2</td><td>Lunges, then leg curls. Incline press, then lateral raises</td><td class="t">Lunges load the hamstrings only a little. Lateral raises are low-fatigue.</td></tr>
+            <tr><td class="mono">B2 / D2 → next Mon</td><td>None</td><td class="t">2 rest days (Sat, Sun).</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="box">
+        <h3>Shortest gap between direct sessions</h3>
+        <p>The usual guideline is 48–72 hours of recovery for a muscle after hard training.</p>
+        <div class="tbox"><table>
+          <thead><tr><th>Muscle group</th><th class="num">Shortest gap</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>Chest, triceps, quads</td><td class="num">72 h</td><td class="t">Mon → Thu</td></tr>
+            <tr><td>Back, biceps, forearms</td><td class="num">72 h</td><td class="t">Tue → Fri</td></tr>
+            <tr><td>Lower back (heavy hinge)</td><td class="num">72 h</td><td class="t">Deadlift Tue → RDL Fri</td></tr>
+            <tr><td>Hamstrings</td><td class="num">72 h</td><td class="t">Tue → Fri</td></tr>
+            <tr><td>Glutes</td><td class="num">48 h</td><td class="t">Hip thrust Tue → lunges Thu (Week 2)</td></tr>
+            <tr><td>Calves</td><td class="num">48 h</td><td class="t">Tue → Thu (Week 2)</td></tr>
+            <tr><td>Side delts</td><td class="num">72 h</td><td class="t">Mon → Thu, Mon → Fri</td></tr>
+            <tr><td>Abs</td><td class="num">24 h</td><td class="t">Every session, see note</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Abs get training on consecutive days. Each abs block has only 3 sets. The exercise type also changes each day: trunk flexion (Mon, Thu), front plank (Tue), side plank (Fri).</p>
+      </div>
+    </div>
+    <ul class="list">
+      <li><strong>Joint load:</strong> elbow-flexion work (curls) is only on B/D days. Elbow-extension work (pushdowns, extensions) is only on A/C days.</li>
+      <li><strong>Grip load:</strong> deadlifts, pull-ups, rows and wrist curls are only on B/D days. A/C days give the forearms a full rest.</li>
+      <li><strong>Spinal load:</strong> the heaviest spinal exercise (deadlift) occurs once in 14 days. The rows on deadlift and RDL days are cable or bench-supported rows. Thus, the lower back does not hold a bent-over position after the hinge.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Section F</div>
+    <h2>Final optimization assessment</h2>
+    <p class="lede">These muscles are difficult to cover with the original 28-exercise pool. This plan adds 2 exercises, makes 1 optional, and uses 27 of the 28 original exercises.</p>
+    <ol class="list">
+      <li><strong>Gluteus medius and minimus.</strong> Squats and lunges train these muscles only a little. This plan adds <em>hip abduction</em> (machine or band) in C1. Lunges in C2 give a second session.</li>
+      <li><strong>Rectus femoris.</strong> This quad muscle crosses the hip. The hip bends during leg press and lunges, so the rectus femoris stays short and does little work. This plan adds <em>leg extensions</em> in A2 and C2.</li>
+      <li><strong>Biceps femoris short head.</strong> This head crosses only the knee. Romanian deadlifts move only the hip, so they do not train it. This plan uses <em>leg curls</em> in B1 and D2. A seated leg curl gives more hamstring growth than a lying leg curl (Maeo et al., 2021).</li>
+      <li><strong>Trapezius.</strong> Rows train the middle and lower traps directly. Rows do not train the upper traps directly. Deadlifts and RDLs load the upper traps only isometrically. If you want direct upper-trap work, add <em>shrugs</em> (2 × 10–12) to the end of B1. This adds about 4 minutes.</li>
+      <li><strong>Obliques.</strong> A front plank trains the transverse abdominis well but the obliques only a little. This plan uses <em>side planks</em> on B2 and D2.</li>
+      <li><strong>Lower back.</strong> Direct deadlift work occurs only once in 14 days (B1). This is intentional. Deadlifts cause high whole-body fatigue. RDLs (B2, D1) add isometric lower-back work.</li>
+      <li><strong>Squats.</strong> Squats are the only pool exercise that this plan does not use. You prefer leg press, and the deadlift and RDL already load the lower back. Deadlifts and overhead presses supply the "overall core" work. If you want squats, use them in place of leg press in C1.</li>
+      <li><strong>Bodyweight dips and pull-ups.</strong> Now you can do about 3 pull-ups and 5 dips. Thus, the plan starts at stage 1 with more sets of fewer reps. Lat pulldowns keep the lat volume high. Later, when these exercises become too easy, use a slower tempo and pauses, because added weight is not allowed.</li>
+      <li><strong>Biceps long and short heads.</strong> Regular curls train both heads. If you want more emphasis, use incline dumbbell curls (long head) in B1 and preacher curls (short head) in D2.</li>
+      <li><strong>Hamstring volume.</strong> Hamstrings get 6 direct sets per week, while quads get 10. Deadlifts and lunges add indirect hamstring work. If your hamstrings fall behind, add 1 set of leg curls in B1 and D2.</li>
+      <li><strong>Repeated exercises.</strong> Leg press (3 times), lateral raises (4 times) and rows (4 times) repeat in the cycle. Leg press is the main quad exercise, so it repeats to let you track progress. Lateral raises and rows are the only pool options for their sub-muscles.</li>
+      <li><strong>Front delts.</strong> Bench press, incline bench press and overhead press give about 8 direct sets per week. A front-raise exercise is not necessary.</li>
+    </ol>
+    <div class="box">
+      <h3>Evidence used</h3>
+      <ul class="list">
+        <li>Training frequency: 2 sessions per week for each muscle gives more growth than 1 session (Schoenfeld, Ogborn &amp; Krieger, 2016, <em>Sports Medicine</em>).</li>
+        <li>Training volume: 10 or more weekly sets for each muscle gives more growth than fewer sets (Schoenfeld, Ogborn &amp; Krieger, 2017, <em>Journal of Sports Sciences</em>).</li>
+        <li>Rest time: 2–3 minutes between sets of compound exercises gives more strength and growth than 1 minute (Schoenfeld et al., 2016, <em>JSCR</em>).</li>
+        <li>Rep range: loads from about 6 to 30 reps build muscle when sets are close to failure (Schoenfeld et al., 2021, <em>Sports</em>).</li>
+        <li>Triceps long head: overhead extensions give more long-head growth than pushdowns (Maeo et al., 2023, <em>European Journal of Sport Science</em>).</li>
+      </ul>
+      <p class="note">This plan is general fitness guidance and is not medical advice. If an exercise causes joint pain, replace it with a pain-free option for the same muscle.</p>
+    </div>
+  </section>
+</div>
+
+</div></main>
+
+<div id="zoom" class="zoom" hidden role="dialog" aria-modal="true" aria-label="Enlarged muscle map">
+  <div class="zbar"><div class="ztitle"></div><button type="button" class="zclose">Close</button></div>
+  <div class="zbody"></div>
+</div>
+
+<script>
+// ---------- sessions ----------
+const S = {
+  A1:{fam:"push",wk:1,day:"Monday",focus:"Chest (middle, lower) · side delts · triceps (lateral, medial) · quads · gastrocnemius · abs",
+    ex:[["Bench press","4 × 6–8","2.5–3 min"],
+        ["Leg press","4 × 8–10","2–3 min"],
+        ["Dips (stage 1: lean forward, stop 1 rep before failure)","4 × 3–5","2 min"],
+        ["Dumbbell lateral raises (standing)","3 × 12–15","60–90 s"],
+        ["Tricep pushdowns","3 × 10–12","60–90 s"],
+        ["Standing calf raises","3 × 10–12","60 s"],
+        ["Crunches","3 × 12–15","45–60 s",1]],min:60},
+  B1:{fam:"pull",wk:1,day:"Tuesday",focus:"Lats · traps · rhomboids · lower back · hamstrings · rear delts · biceps · wrist flexors · abs",
+    ex:[["Deadlift (2–3 RIR)","3 × 4–6","3 min"],
+        ["Pull-ups (stage 1: stop 1 rep before failure)","4 × 2–3","2 min"],
+        ["Seated cable rows","3 × 8–12","2 min"],
+        ["Seated leg curls","3 × 10–12","90 s"],
+        ["Reverse flies","3 × 12–15","60–90 s"],
+        ["Bicep curls","3 × 8–12","60–90 s"],
+        ["Wrist curls","2 × 12–15","60 s"],
+        ["Front plank","3 × 30–60 s","60 s",1]],min:59},
+  A2:{fam:"push",wk:1,day:"Thursday",focus:"Upper chest · front and side delts · triceps (long) · quads (incl. rectus femoris) · soleus · abs",
+    ex:[["Incline bench press","4 × 6–10","2.5–3 min"],
+        ["Leg press (lighter)","3 × 12–15","2 min"],
+        ["Leg extensions","3 × 12–15","60–90 s"],
+        ["Dumbbell lateral raises (seated)","3 × 12–15","60–90 s"],
+        ["Overhead tricep extensions","3 × 10–12","60–90 s"],
+        ["Seated calf raises","3 × 12–20","60 s"],
+        ["Leg raises","3 × 10–15","60 s",1]],min:55},
+  B2:{fam:"pull",wk:1,day:"Friday",focus:"Lats · traps · rhomboids · hamstrings · glute max · brachialis · wrist extensors · abs",
+    ex:[["Romanian deadlift","3 × 8–10","2.5 min"],
+        ["Lat pulldowns","3 × 8–12","2 min"],
+        ["One-arm dumbbell rows (bench-supported)","3 × 8–12 / arm","90 s"],
+        ["Hip thrusts","3 × 8–12","2 min"],
+        ["Hammer curls","3 × 10–12","60–90 s"],
+        ["Reverse wrist curls","2 × 12–15","60 s"],
+        ["Side plank","3 × 30–45 s / side","45 s",1]],min:56},
+  C1:{fam:"push",wk:2,day:"Monday",focus:"Front and side delts · middle chest · triceps (long) · quads · glute medius and minimus · abs",
+    ex:[["Overhead press","4 × 6–8","2.5–3 min"],
+        ["Leg press","4 × 8–10","2–3 min"],
+        ["Push-ups (stop at 1–2 RIR)","3 × 10–25","90 s"],
+        ["Dumbbell lateral raises","3 × 12–15","60–90 s"],
+        ["Overhead tricep extensions","3 × 10–12","60–90 s"],
+        ["Hip abduction (machine or band)","3 × 15–20","60 s"],
+        ["Crunches","3 × 12–15","45–60 s",1]],min:57},
+  D1:{fam:"pull",wk:2,day:"Tuesday",focus:"Lats · traps · rhomboids · hamstrings · glute max · brachialis · soleus · wrist flexors · abs",
+    ex:[["Romanian deadlift","3 × 8–10","2.5 min"],
+        ["Pull-ups (stage 1: stop 1 rep before failure)","4 × 2–3","2 min"],
+        ["Seated cable rows","3 × 8–12","2 min"],
+        ["Hip thrusts","3 × 8–12","2 min"],
+        ["Hammer curls","3 × 10–12","60–90 s"],
+        ["Seated calf raises","3 × 12–20","60 s"],
+        ["Wrist curls","2 × 12–15","60 s"],
+        ["Front plank","3 × 30–60 s","60 s",1]],min:61},
+  C2:{fam:"push",wk:2,day:"Thursday",focus:"Upper and lower chest · triceps (lateral, medial) · quads (incl. rectus femoris) · glutes · gastrocnemius · abs",
+    ex:[["Incline bench press","4 × 6–10","2.5–3 min"],
+        ["Dumbbell reverse lunges","3 × 10–12 / leg","2 min"],
+        ["Dips (stage 1: lean forward, stop 1 rep before failure)","4 × 3–5","2 min"],
+        ["Leg extensions","3 × 12–15","60–90 s"],
+        ["Tricep pushdowns","3 × 10–12","60–90 s"],
+        ["Standing calf raises","3 × 10–12","60 s"],
+        ["Leg raises","3 × 10–15","60 s",1]],min:60},
+  D2:{fam:"pull",wk:2,day:"Friday",focus:"Lats · traps · rhomboids · hamstrings · side and rear delts · biceps · wrist extensors · abs",
+    ex:[["Lat pulldowns","3 × 8–12","2 min"],
+        ["One-arm dumbbell rows (bench-supported)","3 × 8–12 / arm","90 s"],
+        ["Seated leg curls","3 × 10–12","90 s"],
+        ["Dumbbell lateral raises","3 × 12–15","60–90 s"],
+        ["Reverse flies","3 × 12–15","60–90 s"],
+        ["Bicep curls","3 × 8–12","60–90 s"],
+        ["Reverse wrist curls","2 × 12–15","60 s"],
+        ["Side plank","3 × 30–45 s / side","45 s",1]],min:58}
+};
+const NOTES={"A2-0":"First, after the warm-up: 2 × 2 dip negatives (5 s lowering).","C1-0":"First, after the warm-up: 2 × 2 dip negatives (5 s lowering).",
+  "B2-1":"Before this exercise: 2 × 2 pull-up negatives (5 s lowering).","D2-0":"Before this exercise: 2 × 2 pull-up negatives (5 s lowering).",
+  "B1-1":"If you cannot do 2 reps in a set, do 2 slow negatives for that set.","D1-1":"If you cannot do 2 reps in a set, do 2 slow negatives for that set.",
+  "A1-2":"If you cannot do 3 reps in a set, do 2 slow negatives for that set.","C2-2":"If you cannot do 3 reps in a set, do 2 slow negatives for that set."};
+const ORDER=["A1","B1","A2","B2","C1","D1","C2","D2"];
+const setsOf=e=>parseInt(e[1],10);
+const total=k=>S[k].ex.reduce((a,e)=>a+setsOf(e),0);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+
+// ---------- muscle map geometry ----------
+// Front and back: left half of a 200-wide figure, mirrored. Side: full figure facing right (left side of the body).
+const SIL_HALF='<path class="sil" d="M100,58 L90,60 C89,66 88,70 86,74 C76,78 62,80 54,83 C44,87 40,98 40,110 C39,135 36,160 35,188 C33,210 30,240 30,262 C28,275 27,292 31,304 C34,312 42,312 44,302 C46,290 46,278 45,266 C47,245 52,220 55,196 C57,180 60,160 62,140 C63,130 65,124 67,122 C68,150 70,172 70,190 C70,205 64,214 62,226 C60,260 64,300 72,322 C68,338 64,352 66,366 C68,382 76,396 78,404 C76,412 74,418 80,420 L96,420 C98,414 96,408 94,402 C92,380 94,360 92,340 C90,328 92,318 92,310 C94,286 98,262 100,244 Z"/>';
+const HEAD='<ellipse class="sil" cx="100" cy="33" rx="19" ry="25"/>';
+const N=null;
+const FRONT=[
+ [N,'<path d="M94,58 C92,66 90,74 92,84 L97,84 C96,74 96,66 97,58 Z"/>'],
+ [N,'<ellipse cx="84" cy="322" rx="6" ry="8"/>'],
+ [N,'<path d="M68,128 C72,131 76,135 80,141 C76,145 72,147 69,147 Z"/>'],
+ [N,'<path d="M90,246 C94,256 96,270 94,282 C92,286 90,284 89,280 C88,268 88,256 90,246 Z"/>'],
+ [N,'<path d="M78,332 C76,352 78,378 82,398 L85,398 C85,378 85,352 83,332 Z"/>'],
+ ["traps_upper",'<path d="M90,66 C84,74 72,80 58,84 C70,87 82,88 92,84 C92,78 91,72 90,66 Z"/>'],
+ ["delt_side",'<path d="M55,84 C46,87 41,98 41,111 C41,120 44,128 50,134 C52,132 54,130 56,128 C51,120 48,108 50,96 C51,90 53,86 55,84 Z"/>'],
+ ["delt_front",'<path d="M57,84 C62,85 67,88 70,92 C68,104 62,118 56,128 C51,120 48,108 50,96 C51,90 53,86 57,84 Z"/>'],
+ ["chest_upper",'<path d="M99,90 L74,90 C71,92 70,94 70,96 C78,100 90,103 99,104 Z"/>'],
+ ["chest_mid",'<path d="M99,105 C90,104 78,101 70,97 C68,106 66,114 66,122 C78,124 90,124 99,124 Z"/>'],
+ ["chest_lower",'<path d="M99,125 C90,125 78,125 67,123 C72,132 80,140 92,141 C95,141 98,140 99,139 Z"/>'],
+ ["bic_long",'<path d="M50,132 C45,145 44,165 47,182 C49,184 51,184 52,182 C52,165 52,148 52,134 Z"/>'],
+ ["bic_short",'<path d="M53,132 C59,142 61,160 57,182 C55,184 54,184 53,182 C53,165 53,148 53,132 Z"/>'],
+ ["brachialis",'<path d="M41,158 C40,170 41,180 44,188 C46,187 47,185 47,181 C45,173 44,165 45,154 Z"/>'],
+ ["forearm_flex",'<path d="M47,196 C53,200 55,210 53,225 C51,240 47,252 45,262 C42,250 42,232 44,214 C45,205 46,200 47,196 Z"/>'],
+ ["brachiorad",'<path d="M44,190 C38,196 35,210 34,226 C34,240 33,252 33,260 C36,246 40,232 42,218 C43,208 44,198 44,190 Z"/>'],
+ ["obl",'<path d="M84,146 C78,148 72,152 70,160 C70,174 70,188 71,198 C75,208 80,216 86,224 C85,200 85,172 84,146 Z"/>'],
+ ["rect",'<rect x="87" y="143" width="12" height="20" rx="3"/><rect x="87" y="165" width="12" height="19" rx="3"/><rect x="87" y="186" width="12" height="19" rx="3"/><path d="M87,208 L99,208 L99,234 C94,232 90,226 87,218 Z"/>'],
+ ["vl",'<path d="M66,238 C62,262 64,290 71,312 C74,314 76,312 77,308 C75,288 75,262 73,240 Z"/>'],
+ ["rf",'<path d="M80,236 C76,256 76,282 80,300 C82,304 84,304 86,300 C89,282 88,256 84,236 C83,232 81,232 80,236 Z"/>'],
+ ["vm",'<path d="M88,282 C84,292 84,304 88,312 C92,314 94,310 94,304 C94,294 92,286 88,282 Z"/>'],
+ ["soleus",'<path d="M71,346 C69,362 72,382 78,398 L80,398 C77,382 76,362 75,346 Z"/>'],
+ ["gastro",'<path d="M89,330 C93,340 93,356 90,370 C88,360 87,344 89,330 Z"/>'],
+ ["tva",'<path d="M71,176 C78,182 90,184 99,184 L99,232 C90,232 80,226 74,214 Z"/>',1],
+ ["vi",'<path d="M80,250 C78,270 79,290 82,302 L86,302 C88,290 88,270 86,250 Z"/>',1]
+];
+const BACK=[
+ [N,'<path d="M64,100 C70,102 76,108 80,118 C76,126 70,130 64,130 C62,120 62,110 64,100 Z"/>'],
+ [N,'<path d="M88,388 C90,396 94,402 96,404 L92,404 C90,398 88,394 88,388 Z"/>'],
+ ["traps_upper",'<path d="M92,62 C88,70 76,78 58,84 C70,88 86,92 100,96 L100,62 Z"/>'],
+ ["traps_mid",'<path d="M100,97 C86,93 72,91 62,93 C72,101 84,113 92,141 C95,151 98,161 100,167 Z"/>'],
+ ["rhomb",'<path d="M98,102 L84,106 C86,118 90,128 94,138 L98,136 Z"/>'],
+ ["delt_side",'<path d="M55,84 C46,87 41,98 41,111 C41,120 44,128 50,134 C51,130 52,128 52,126 C50,116 50,104 52,94 C53,90 54,86 55,84 Z"/>'],
+ ["delt_rear",'<path d="M58,86 C64,88 68,94 68,102 C64,112 58,120 52,126 C50,116 50,104 52,94 C53,90 55,87 58,86 Z"/>'],
+ ["lats",'<path d="M66,131 C74,133 84,131 90,141 C94,155 96,171 98,189 C90,197 80,203 72,207 C70,191 70,171 68,151 C67,143 66,137 66,131 Z"/>'],
+ ["erect",'<path d="M98,150 C93,160 90,190 91,226 C94,228 97,228 98,228 Z"/>'],
+ ["tri_long",'<path d="M56,130 C61,142 62,162 58,180 C56,182 54,180 54,176 C53,162 53,146 56,130 Z"/>'],
+ ["tri_lat",'<path d="M50,128 C44,138 41,152 41,166 C42,172 44,174 46,172 C48,160 50,145 52,132 Z"/>'],
+ ["tri_med",'<path d="M46,175 C47,182 50,188 55,188 C56,184 56,181 55,179 C52,179 49,177 46,175 Z"/>'],
+ ["forearm_ext",'<path d="M38,194 C34,210 32,232 32,256 C35,258 38,258 40,254 C44,234 48,214 52,196 C48,192 42,192 38,194 Z"/>'],
+ ["glute_med",'<path d="M64,214 C72,208 84,206 94,210 C92,216 88,220 82,222 C76,224 68,226 63,228 Z"/>'],
+ ["glute_max",'<path d="M66,226 C74,220 88,218 98,224 C100,236 100,250 98,262 C88,268 74,266 66,258 C62,248 62,236 66,226 Z"/>'],
+ ["bf_long",'<path d="M67,266 C66,284 68,300 73,316 C76,318 78,316 78,312 C78,294 78,278 78,266 Z"/>'],
+ ["semit",'<path d="M80,268 C80,286 80,300 82,316 L86,316 C88,300 88,284 86,268 Z"/>'],
+ ["semim",'<path d="M88,268 C92,280 94,296 92,312 L88,316 C88,300 90,284 88,268 Z"/>'],
+ ["gastro",'<path d="M72,326 C66,336 66,352 70,366 C74,368 78,364 80,358 C80,346 78,334 76,326 Z"/><path d="M80,326 C86,326 92,336 92,350 C92,362 88,372 84,372 C82,366 81,350 80,326 Z"/>'],
+ ["soleus",'<path d="M70,368 C70,380 74,392 78,400 L88,400 C91,390 92,378 90,370 C86,376 80,378 76,372 Z"/>'],
+ ["glute_min",'<path d="M68,214 C74,212 82,212 88,214 L84,226 C78,228 72,228 68,226 Z"/>',1],
+ ["bf_short",'<path d="M70,290 C70,300 72,308 74,314 L78,312 C77,304 76,296 75,290 Z"/>',1]
+];
+const SIDE_SIL='<path class="sil" d="M96,58 C95,66 92,72 86,78 C78,86 76,100 78,116 C80,140 86,170 86,192 C84,206 78,218 78,234 C78,252 82,262 84,270 C86,290 92,306 96,318 C92,334 86,348 88,364 C90,380 98,394 100,404 C98,412 98,418 102,420 L136,420 C138,414 132,410 122,408 C114,404 110,400 108,396 C110,376 114,350 114,330 C114,322 116,316 114,310 C118,290 122,260 120,232 C120,222 120,212 122,200 C126,186 126,170 124,156 C126,140 132,120 130,100 C128,88 120,80 114,74 C114,68 113,62 112,56 Z"/><ellipse class="sil" cx="106" cy="32" rx="19" ry="25"/><path class="sil" d="M123,28 L129,38 L123,40 Z"/>';
+const SIDE_ARM='<path class="sil" d="M98,86 C94,100 96,124 100,146 C103,162 106,174 108,186 C112,208 116,232 120,256 C120,270 122,286 128,294 C132,298 138,296 138,288 C140,278 140,266 138,252 C136,230 134,204 130,180 C128,160 124,130 118,108 C116,96 112,88 106,84 C103,83 100,84 98,86 Z"/>';
+const SIDE_TORSO=[
+ [N,'<ellipse cx="102" cy="34" rx="4" ry="6"/>'],
+ [N,'<path d="M114,210 C118,216 120,226 118,236 C114,232 110,226 108,218 Z"/>'],
+ [N,'<ellipse cx="114" cy="316" rx="4" ry="7"/>'],
+ [N,'<path d="M110,330 C112,348 112,368 110,388 L112,390 C114,368 115,348 114,330 Z"/>'],
+ ["traps_upper",'<path d="M96,60 C94,68 90,76 86,80 C92,82 97,84 100,82 C99,74 98,66 97,60 Z"/>'],
+ ["chest_upper",'<path d="M114,80 C120,84 126,90 129,98 L119,100 C118,94 116,88 114,80 Z"/>'],
+ ["chest_mid",'<path d="M119,101 L129,99 C130,110 129,120 126,128 L121,126 C121,118 120,108 119,101 Z"/>'],
+ ["chest_lower",'<path d="M121,127 L126,129 C124,136 122,140 120,142 Z"/>'],
+ ["lats",'<path d="M84,100 C82,124 86,152 92,180 C96,176 98,166 98,152 C98,136 96,116 90,104 Z"/>'],
+ ["erect",'<path d="M84,150 C86,170 87,188 86,202 C89,202 92,196 92,190 C92,176 90,162 88,150 Z"/>'],
+ ["obl",'<path d="M100,150 C104,148 112,150 122,156 C124,170 122,186 120,200 C114,206 106,210 96,212 C96,194 98,170 100,150 Z"/>'],
+ ["rect",'<path d="M122,158 C125,172 124,188 121,200 L119,198 C121,186 121,172 120,160 Z"/>'],
+ ["glute_med",'<path d="M86,206 C94,202 106,202 114,208 C112,216 106,222 100,226 C94,226 88,226 82,226 C82,218 84,212 86,206 Z"/>'],
+ ["glute_max",'<path d="M80,227 C88,225 98,227 104,233 C104,249 96,263 84,269 C80,259 78,247 78,235 Z"/>'],
+ ["vl",'<path d="M104,236 C110,234 117,236 119,242 C119,264 117,288 113,306 C109,310 103,310 100,304 C100,284 100,258 104,236 Z"/>'],
+ ["rf",'<path d="M119,238 C122,258 120,282 115,304 L113,302 C117,280 119,260 117,242 Z"/>'],
+ ["bf_long",'<path d="M85,270 C90,268 96,266 100,264 C98,284 98,300 100,312 C96,314 94,312 92,308 C88,296 86,284 85,270 Z"/>'],
+ ["gastro",'<path d="M92,326 C86,340 86,356 90,372 C94,374 98,370 100,364 C100,350 98,336 96,326 Z"/>'],
+ ["soleus",'<path d="M90,374 C92,386 98,396 102,402 L106,400 C106,386 106,370 104,352 C102,362 100,370 96,374 Z"/><path d="M104,340 C106,356 108,372 108,390 L110,388 C110,372 110,356 108,340 Z"/>'],
+ ["tva",'<path d="M100,176 C108,178 116,180 122,182 C120,196 118,206 112,214 C106,214 100,212 96,210 Z"/>',1],
+ ["glute_min",'<path d="M90,210 C98,208 106,208 112,212 L104,222 C98,222 92,222 88,220 Z"/>',1],
+ ["vi",'<path d="M106,246 C110,266 110,286 106,302 L112,302 C114,286 114,266 112,246 Z"/>',1],
+ ["bf_short",'<path d="M92,286 C94,296 96,306 98,312 L100,310 C99,300 98,292 97,286 Z"/>',1]
+];
+const SIDE_ARM_M=[
+ ["tri_long",'<path d="M97,124 C96,140 99,160 104,180 L106,182 C102,164 99,146 99,130 Z"/>'],
+ ["tri_lat",'<path d="M99,130 C98,146 102,164 106,178 C108,176 109,170 108,160 C106,148 104,138 104,130 Z"/>'],
+ ["tri_med",'<path d="M104,174 C106,180 108,184 112,186 C112,182 110,178 108,174 Z"/>'],
+ ["brachialis",'<path d="M108,150 C110,162 114,174 118,182 C116,184 112,184 110,180 C108,172 107,162 108,150 Z"/>'],
+ ["bic_long",'<path d="M114,128 C118,142 122,158 126,174 C124,178 120,178 118,174 C114,160 112,144 112,130 Z"/>'],
+ ["forearm_flex",'<path d="M108,190 C111,210 115,232 119,254 L121,254 C118,232 114,210 112,190 Z"/>'],
+ ["forearm_ext",'<path d="M112,190 C116,210 120,232 122,252 C126,254 130,252 130,248 C128,228 124,206 120,186 Z"/>'],
+ ["brachiorad",'<path d="M126,176 C130,196 133,218 134,236 C132,238 130,236 129,232 C126,214 122,196 120,182 Z"/>'],
+ ["delt_rear",'<path d="M98,86 C94,98 95,114 99,128 C101,129 103,129 104,128 C103,114 102,98 103,84 Z"/>'],
+ ["delt_side",'<path d="M103,84 C102,98 103,114 104,128 C108,129 111,128 113,126 C112,112 110,96 108,84 Z"/>'],
+ ["delt_front",'<path d="M108,84 C110,96 112,112 113,126 C115,124 117,122 118,118 C120,106 116,92 110,85 Z"/>']
+];
+const LBL={traps_upper:"Upper traps",traps_mid:"Middle and lower traps",rhomb:"Rhomboids",delt_front:"Front delts",delt_side:"Side delts",delt_rear:"Rear delts",
+ chest_upper:"Upper chest",chest_mid:"Middle chest",chest_lower:"Lower chest",lats:"Lats",erect:"Lower back (erector spinae)",
+ bic_long:"Biceps long head",bic_short:"Biceps short head",brachialis:"Brachialis",brachiorad:"Brachioradialis",
+ tri_long:"Triceps long head",tri_lat:"Triceps lateral head",tri_med:"Triceps medial head",forearm_flex:"Wrist flexors",forearm_ext:"Wrist extensors",
+ rect:"Rectus abdominis",obl:"Obliques",tva:"Transverse abdominis (deep)",glute_max:"Glute max",glute_med:"Glute medius",glute_min:"Glute minimus (deep)",
+ rf:"Rectus femoris",vl:"Vastus lateralis",vm:"Vastus medialis",vi:"Vastus intermedius (deep)",
+ bf_long:"Biceps femoris long head",bf_short:"Biceps femoris short head (deep)",semit:"Semitendinosus",semim:"Semimembranosus",gastro:"Gastrocnemius",soleus:"Soleus"};
+const GROUPS=[["shoulders","Shoulders",["delt_front","delt_side","delt_rear"]],["chest","Chest",["chest_upper","chest_mid","chest_lower"]],
+ ["back","Back",["lats","traps_upper","traps_mid","rhomb","erect"]],["biceps","Biceps",["bic_long","bic_short","brachialis"]],
+ ["triceps","Triceps",["tri_long","tri_lat","tri_med"]],["forearms","Forearms",["forearm_flex","forearm_ext","brachiorad"]],
+ ["abs","Abs",["rect","obl","tva"]],["glutes","Glutes",["glute_max","glute_med","glute_min"]],["quads","Quads",["rf","vl","vm","vi"]],
+ ["hams","Hamstrings",["bf_long","bf_short","semit","semim"]],["calves","Calves",["gastro","soleus"]]];
+const GOF={},RANK={};GROUPS.forEach(([g,,ids],gi)=>ids.forEach((id,ii)=>{GOF[id]=g;RANK[id]=gi*10+ii;}));
+const gStyle=id=>`--gc:var(--c-${GOF[id]})`;
+const groupLegend=ids=>{const gs=new Set(ids.map(id=>GOF[id]));return GROUPS.filter(([g])=>gs.has(g)).map(([g,name])=>`<span style="--gc:var(--c-${g})"><i></i>${name}</span>`).join("");};
+const CORE=["rect","obl","tva"],HAMS=["bf_long","semit","semim"],VAST=["vl","vm","vi"],BIC=["bic_long","bic_short"];
+const EXMAP={
+ bench:{p:["chest_mid","delt_front"],s:["chest_upper","chest_lower","tri_lat","tri_med"]},
+ incline:{p:["chest_upper","delt_front"],s:["chest_mid","tri_lat","tri_med"]},
+ ohp:{p:["delt_front"],s:["delt_side","traps_upper","tri_lat","tri_med",...CORE]},
+ pushup:{p:["chest_mid"],s:["delt_front","tri_lat","tri_med","rect","tva"]},
+ dips:{p:["chest_lower"],s:["tri_long","tri_lat","tri_med","delt_front"]},
+ latraise:{p:["delt_side"],s:["delt_front","traps_upper"]},
+ revfly:{p:["delt_rear"],s:["traps_mid","rhomb"]},
+ pushdown:{p:["tri_lat","tri_med"],s:["tri_long"]},
+ ohext:{p:["tri_long"],s:["tri_lat","tri_med"]},
+ pullup:{p:["lats"],s:[...BIC,"brachialis","traps_mid","rhomb","delt_rear","forearm_flex"]},
+ pulldown:{p:["lats"],s:[...BIC,"brachialis","traps_mid","rhomb","delt_rear"]},
+ row:{p:["traps_mid","rhomb"],s:["lats","delt_rear",...BIC,"brachialis"]},
+ deadlift:{p:["erect","glute_max"],s:[...HAMS,...VAST,"traps_upper","lats","forearm_flex",...CORE]},
+ rdl:{p:[...HAMS,"glute_max"],s:["erect","traps_upper","forearm_flex"]},
+ curl:{p:BIC,s:["brachialis","forearm_flex"]},
+ hammer:{p:["brachialis","brachiorad"],s:BIC},
+ wristcurl:{p:["forearm_flex"],s:[]},
+ revwrist:{p:["forearm_ext"],s:["brachiorad"]},
+ legpress:{p:[...VAST,"glute_max"],s:["rf",...HAMS]},
+ legext:{p:["rf",...VAST],s:[]},
+ lunge:{p:[...VAST,"glute_max","glute_med","glute_min"],s:["rf",...HAMS]},
+ hipthrust:{p:["glute_max"],s:[...HAMS,"glute_med"]},
+ abduction:{p:["glute_med","glute_min"],s:[]},
+ legcurl:{p:[...HAMS,"bf_short"],s:["gastro"]},
+ stcalf:{p:["gastro"],s:["soleus"]},
+ secalf:{p:["soleus"],s:["gastro"]},
+ crunch:{p:["rect"],s:["obl"]},
+ legraise:{p:["rect"],s:["obl","tva"]},
+ plank:{p:["tva"],s:["rect","obl"]},
+ sideplank:{p:["obl"],s:["tva","glute_med"]}
+};
+const KEYS=[[/^Bench press/,"bench"],[/^Incline bench/,"incline"],[/^Overhead press/,"ohp"],[/^Push-ups/,"pushup"],[/^Dips/,"dips"],
+ [/lateral raises/i,"latraise"],[/^Reverse flies/,"revfly"],[/pushdowns/,"pushdown"],[/^Overhead tricep/,"ohext"],[/^Pull-ups/,"pullup"],
+ [/^Lat pulldowns/,"pulldown"],[/rows/,"row"],[/^Deadlift/,"deadlift"],[/^Romanian/,"rdl"],[/^Bicep curls/,"curl"],[/^Hammer/,"hammer"],
+ [/^Wrist curls/,"wristcurl"],[/^Reverse wrist/,"revwrist"],[/^Leg press/,"legpress"],[/^Leg extensions/,"legext"],[/lunges/,"lunge"],
+ [/^Hip thrusts/,"hipthrust"],[/^Hip abduction/,"abduction"],[/leg curls/i,"legcurl"],[/^Standing calf/,"stcalf"],[/^Seated calf/,"secalf"],
+ [/^Crunches/,"crunch"],[/^Leg raises/,"legraise"],[/^Front plank/,"plank"],[/^Side plank/,"sideplank"]];
+const mapFor=name=>{const k=KEYS.find(([re])=>re.test(name));return k?EXMAP[k[1]]:{p:[],s:[]};};
+
+function layer(list,P,Sx){
+  return list.map(([id,shape,deep])=>{
+    if(!id) return `<g class="n">${shape}</g>`;
+    const c=P.has(id)?" p":Sx.has(id)?" s":"";
+    return `<g class="m${c}${deep?" d":""}" style="${gStyle(id)}">${shape}</g>`;
+  }).join("");
+}
+const VIEWNAMES=["Front","Side","Back"];
+const VIEWLISTS=[FRONT,[...SIDE_TORSO,...SIDE_ARM_M],BACK];
+function viewSVG(m,vi,label){
+  const P=new Set(m.p), Sx=new Set(m.s.filter(x=>!m.p.includes(x)));
+  const mirror=(list)=>{const h=SIL_HALF+layer(list,P,Sx);return `<g>${h}</g><g transform="translate(200 0) scale(-1 1)">${h}</g>`;};
+  const shadow='<ellipse class="shadow" cx="100" cy="424" rx="46" ry="5"/>';
+  let body,vb="0 -4 200 436";
+  if(vi===0) body=shadow+HEAD+mirror(FRONT);
+  else if(vi===2) body=shadow+HEAD+mirror(BACK);
+  else {body=`<ellipse class="shadow" cx="112" cy="424" rx="34" ry="5"/>${SIDE_SIL}${layer(SIDE_TORSO,P,Sx)}${SIDE_ARM}${layer(SIDE_ARM_M,P,Sx)}`;vb="8 -4 200 436";}
+  return `<svg class="bm" viewBox="${vb}" role="img" aria-label="${esc(label)}, ${VIEWNAMES[vi].toLowerCase()} view">${body}</svg>`;
+}
+function viewsHTML(m,label){
+  const counts=VIEWLISTS.map(l=>new Set(l.map(r=>r[0]).filter(id=>id&&m.p.includes(id))).size);
+  let def=0; counts.forEach((c,i)=>{if(c>counts[def])def=i;});
+  const tabs=VIEWNAMES.map((n,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===def}">${counts[i]?'<span class="dot"></span>':''}${n}</button>`).join("");
+  const slides=VIEWNAMES.map((n,i)=>`<div class="slide">${viewSVG(m,i,label)}<div class="cap">${n}</div></div>`).join("");
+  return `<div class="views" data-def="${def}">
+    <div class="vbar"><button type="button" class="vnav" data-d="-1" aria-label="Previous view">‹</button><div class="vtabs" role="tablist">${tabs}</div><button type="button" class="vnav" data-d="1" aria-label="Next view">›</button></div>
+    <div class="tw"><div class="track" tabindex="0" aria-label="Muscle map views. Swipe or use the arrow keys.">${slides}</div>
+    <button type="button" class="zbtn" data-t="${esc(label)}" aria-label="Enlarge map"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>`;
+}
+const chips=(arr,c)=>arr.length?[...arr].sort((a,b)=>RANK[a]-RANK[b]).map(id=>`<span class="chip ${c}" style="${gStyle(id)}">${LBL[id]}</span>`).join(""):'<span class="chip none">None</span>';
+document.getElementById("glegend-all").innerHTML=groupLegend(Object.keys(GOF));
+
+// ---------- nav + views ----------
+const VIEWS=["overview",...ORDER.map(k=>k.toLowerCase()),"analysis"];
+document.getElementById("nav").innerHTML=
+  '<a href="#overview" data-v="overview">Overview</a><span class="sep">Week 1</span>'+
+  ORDER.slice(0,4).map(k=>`<a href="#${k.toLowerCase()}" data-v="${k.toLowerCase()}" class="${S[k].fam}">${k}</a>`).join("")+
+  '<span class="sep">Week 2</span>'+
+  ORDER.slice(4).map(k=>`<a href="#${k.toLowerCase()}" data-v="${k.toLowerCase()}" class="${S[k].fam}">${k}</a>`).join("")+
+  '<span class="sep">Checks</span><a href="#analysis" data-v="analysis">Analysis</a>';
+
+const famName={push:"Push-type day",pull:"Pull-type day"};
+let sv="";
+ORDER.forEach((k,idx)=>{
+  const s=S[k];
+  const allP=[...new Set(s.ex.flatMap(e=>mapFor(e[0]).p))];
+  const allS=[...new Set(s.ex.flatMap(e=>mapFor(e[0]).s))].filter(x=>!allP.includes(x));
+  const prev=ORDER[idx-1], next=ORDER[idx+1];
+  sv+=`<div class="view ${s.fam}" data-view="${k.toLowerCase()}" hidden>
+   <div class="hero">
+     <div class="left">
+       <div class="eyebrow">Week ${s.wk} · ${s.day} · ${famName[s.fam]}</div>
+       <div class="code">${k}</div>
+       <p>${esc(s.focus)}</p>
+       <div class="stats">
+         <div class="stat"><div class="v">${s.ex.length}</div><div class="k">Exercises</div></div>
+         <div class="stat"><div class="v">${total(k)}</div><div class="k">Working sets</div></div>
+         <div class="stat"><div class="v">≈${s.min}</div><div class="k">Minutes</div></div>
+       </div>
+       <div class="glegend">${groupLegend([...allP,...allS])}</div>
+       <div class="maplegend"><span><i style="background:var(--muted)"></i>Solid: primary</span><span><i style="background:var(--muted);opacity:.35"></i>Pale: secondary</span><span><i style="border:1.5px dashed var(--muted)"></i>Dashed: deep muscle</span></div>
+     </div>
+     <div class="figwrap">${viewsHTML({p:allP,s:allS},"All muscles trained in "+k)}<div class="note">All muscles in this session. A dot on a view name means that the view shows a primary muscle.</div></div>
+   </div>
+   <div class="exgrid">
+   ${s.ex.map((e,i)=>{const m=mapFor(e[0]);const note=NOTES[k+"-"+i];return `<article class="ex">
+     <div class="ex-head"><div class="ex-n">${i+1}</div><div style="min-width:0"><h3>${esc(e[0])}</h3>
+       <div class="ex-meta"><span class="badge">${e[1]}</span><span class="badge r">Rest ${e[2]}</span>${e[3]?'<span class="badge abs">Abs</span>':''}</div></div></div>
+     ${viewsHTML(m,"Muscle map for "+e[0])}
+     <div class="tg tp"><div class="eyebrow">Primary (direct)</div><div class="chips">${chips(m.p,"p")}</div></div>
+     <div class="tg ts"><div class="eyebrow">Secondary (indirect)</div><div class="chips">${chips(m.s.filter(x=>!m.p.includes(x)),"s")}</div></div>
+     ${note?`<p class="ex-note">${esc(note)}</p>`:""}
+   </article>`;}).join("")}
+   </div>
+   <div class="pager">${prev?`<a href="#${prev.toLowerCase()}">← ${prev}</a>`:'<a href="#overview">← Overview</a>'}${next?`<a href="#${next.toLowerCase()}">${next} →</a>`:'<a href="#analysis">Analysis →</a>'}</div>
+  </div>`;
+});
+document.getElementById("sessionViews").innerHTML=sv;
+
+function show(){
+  let h=(location.hash||"").slice(1).toLowerCase();
+  if(!VIEWS.includes(h)) h="overview";
+  document.querySelectorAll("[data-view]").forEach(v=>{v.hidden=v.dataset.view!==h;});
+  document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  const cur=document.querySelector(`#nav a[data-v="${h}"]`); if(cur&&cur.scrollIntoView) cur.scrollIntoView({block:"nearest",inline:"nearest"});
+  window.scrollTo(0,0);
+  requestAnimationFrame(()=>initViews());
+}
+const reduceMotion=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setTab(v,i){v.dataset.cur=i;v.querySelectorAll(".vtabs button").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.i===i)));}
+function goView(v,i){
+  i=Math.max(0,Math.min(2,i));const tr=v.querySelector(".track");
+  tr.scrollTo({left:i*tr.clientWidth,behavior:reduceMotion()?"auto":"smooth"});setTab(v,i);
+}
+function initViews(){
+  document.querySelectorAll(".view:not([hidden]) .views").forEach(v=>{
+    const tr=v.querySelector(".track");
+    if(v.dataset.ready||!tr.clientWidth) return;
+    v.dataset.ready="1";const d=+v.dataset.def;tr.scrollLeft=d*tr.clientWidth;setTab(v,d);
+  });
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest(".vtabs button, .vnav");if(!b) return;
+  const v=b.closest(".views");
+  if(b.classList.contains("vnav")) goView(v,(+v.dataset.cur||0)+(+b.dataset.d)); else goView(v,+b.dataset.i);
+});
+document.addEventListener("keydown",ev=>{
+  const tr=ev.target.closest&&ev.target.closest(".track");if(!tr) return;
+  const v=tr.closest(".views");
+  if(ev.key==="ArrowRight"){ev.preventDefault();goView(v,(+v.dataset.cur||0)+1);}
+  if(ev.key==="ArrowLeft"){ev.preventDefault();goView(v,(+v.dataset.cur||0)-1);}
+});
+document.addEventListener("scroll",ev=>{
+  const tr=ev.target;if(!tr.classList||!tr.classList.contains("track")||!tr.clientWidth) return;
+  const v=tr.closest(".views");const i=Math.round(tr.scrollLeft/tr.clientWidth);
+  if(+v.dataset.cur!==i) setTab(v,i);
+},true);
+window.addEventListener("resize",()=>{document.querySelectorAll(".views").forEach(v=>{v.dataset.ready="";});initViews();});
+// enlarge overlay
+const zoom=document.getElementById("zoom"),zbody=zoom.querySelector(".zbody");let zFrom=null;
+function closeZoom(){zoom.hidden=true;zbody.innerHTML="";document.documentElement.style.overflow="";if(zFrom)zFrom.focus();zFrom=null;}
+document.addEventListener("click",ev=>{
+  const z=ev.target.closest(".zbtn");
+  if(z){
+    const v=z.closest(".views");zFrom=z;
+    zoom.querySelector(".ztitle").textContent=z.dataset.t;
+    const c=v.cloneNode(true);c.dataset.ready="1";zbody.innerHTML="";zbody.appendChild(c);
+    zoom.hidden=false;document.documentElement.style.overflow="hidden";
+    const i=v.dataset.cur!==undefined?+v.dataset.cur:+v.dataset.def;
+    requestAnimationFrame(()=>{const tr=c.querySelector(".track");tr.scrollLeft=i*tr.clientWidth;setTab(c,i);zoom.querySelector(".zclose").focus();});
+    return;
+  }
+  if(ev.target.closest(".zclose")) closeZoom();
+});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!zoom.hidden)closeZoom();});
+window.addEventListener("hashchange",()=>{if(!zoom.hidden)closeZoom();});
+window.addEventListener("hashchange",show); show();
+
+// ---------- calendar ----------
+const cal=[["Mon","A1"],["Tue","B1"],["Wed",null],["Thu","A2"],["Fri","B2"],["Sat",null],["Sun",null],
+           ["Mon","C1"],["Tue","D1"],["Wed",null],["Thu","C2"],["Fri","D2"],["Sat",null],["Sun",null]];
+const short={A1:"Push · quads",B1:"Pull · deadlift",A2:"Push · quads",B2:"Pull · hinge",C1:"Delts · quads",D1:"Pull · glutes",C2:"Chest · lunges",D2:"Pull · delts"};
+let ch="";
+cal.forEach(([d,k],i)=>{
+  if(i===0) ch+='<div class="wk">Week 1</div>';
+  if(i===7) ch+='<div class="wk">Week 2</div>';
+  ch+=k?`<a class="day ${S[k].fam}" href="#${k.toLowerCase()}"><span class="d">Day ${i+1} · ${d}</span><span class="s">${k}</span><span class="f">${short[k]}</span></a>`
+       :`<div class="day rest"><span class="d">Day ${i+1} · ${d}</span><span class="s">Rest</span></div>`;
+});
+document.getElementById("cal").innerHTML=ch;
+
+// ---------- analysis tables ----------
+document.getElementById("w1tot").textContent=ORDER.slice(0,4).reduce((a,k)=>a+total(k),0)+" sets";
+document.getElementById("w2tot").textContent=ORDER.slice(4).reduce((a,k)=>a+total(k),0)+" sets";
+const tag=k=>`<a class="tag ${S[k].fam==='push'?'p':'q'}" href="#${k.toLowerCase()}">${k}</a>`;
+const M=[
+ ["Shoulders",[
+  ["Front delts (anterior)","Bench press "+tag("A1")+", incline bench press "+tag("A2")+tag("C2")+", overhead press "+tag("C1"),4,"Push-ups, dips"],
+  ["Side delts (lateral)","Dumbbell lateral raises "+tag("A1")+tag("A2")+tag("C1")+tag("D2"),4,"Overhead press"],
+  ["Rear delts (posterior)","Reverse flies "+tag("B1")+tag("D2"),2,"Rows (B1, B2, D1, D2)"]]],
+ ["Chest",[
+  ["Upper chest","Incline bench press "+tag("A2")+tag("C2"),2,"Bench press"],
+  ["Middle chest","Bench press "+tag("A1")+", push-ups "+tag("C1"),2,"Incline bench press, dips"],
+  ["Lower chest","Dips "+tag("A1")+tag("C2"),2,"Bench press"]]],
+ ["Back",[
+  ["Latissimus dorsi","Pull-ups "+tag("B1")+tag("D1")+", lat pulldowns "+tag("B2")+tag("D2"),4,"Rows"],
+  ["Trapezius (middle, lower)","Rows "+tag("B1")+tag("B2")+tag("D1")+tag("D2"),4,"Upper traps: deadlift, RDL (isometric). Optional shrugs in B1"],
+  ["Rhomboids","Rows "+tag("B1")+tag("B2")+tag("D1")+tag("D2"),4,"Reverse flies"],
+  ["Lower back (erector spinae)","Deadlift "+tag("B1"),1,"RDL (B2, D1), overhead press, lunges"]]],
+ ["Biceps",[
+  ["Long head","Bicep curls "+tag("B1")+tag("D2"),2,"Pull-ups, pulldowns, rows"],
+  ["Short head","Bicep curls "+tag("B1")+tag("D2"),2,"Pull-ups, pulldowns, rows"],
+  ["Brachialis","Hammer curls "+tag("B2")+tag("D1"),2,"All pulling exercises"]]],
+ ["Triceps",[
+  ["Long head","Overhead tricep extensions "+tag("A2")+tag("C1"),2,"Pushdowns, dips"],
+  ["Lateral head","Tricep pushdowns "+tag("A1")+tag("C2"),2,"Presses, dips, push-ups"],
+  ["Medial head","Tricep pushdowns "+tag("A1")+tag("C2"),2,"Presses, dips, push-ups"]]],
+ ["Forearms",[
+  ["Wrist flexors","Wrist curls "+tag("B1")+tag("D1"),2,"Deadlift, pull-ups, rows (grip)"],
+  ["Wrist extensors","Reverse wrist curls "+tag("B2")+tag("D2"),2,"Hammer curls (brachioradialis)"]]],
+ ["Abs (core)",[
+  ["Rectus abdominis","Crunches "+tag("A1")+tag("C1")+", leg raises "+tag("A2")+tag("C2"),4,"Planks"],
+  ["Internal and external obliques","Side plank "+tag("B2")+tag("D2"),2,"Front plank, lunges"],
+  ["Transverse abdominis","Front plank "+tag("B1")+tag("D1")+", side plank "+tag("B2")+tag("D2"),4,"Deadlift, overhead press"],
+  ["Overall core","Deadlift "+tag("B1")+", overhead press "+tag("C1"),2,"RDL, lunges"]]],
+ ["Glutes",[
+  ["Gluteus maximus","Deadlift "+tag("B1")+", RDL + hip thrusts "+tag("B2")+tag("D1")+", lunges "+tag("C2"),4,"Leg press (A1, A2, C1)"],
+  ["Gluteus medius","Hip abduction "+tag("C1")+", lunges "+tag("C2"),2,"Leg press, hip thrusts"],
+  ["Gluteus minimus","Hip abduction "+tag("C1")+", lunges "+tag("C2"),2,"Leg press, hip thrusts"]]],
+ ["Quadriceps",[
+  ["Rectus femoris","Leg extensions "+tag("A2")+tag("C2"),2,"Leg press, lunges (hip is bent, so little work)"],
+  ["Vastus lateralis","Leg press "+tag("A1")+tag("A2")+tag("C1")+", lunges + leg extensions "+tag("C2"),4,"Deadlift"],
+  ["Vastus medialis","Leg press "+tag("A1")+tag("A2")+tag("C1")+", lunges + leg extensions "+tag("C2"),4,"Deadlift"],
+  ["Vastus intermedius","Leg press "+tag("A1")+tag("A2")+tag("C1")+", lunges + leg extensions "+tag("C2"),4,"Deadlift"]]],
+ ["Hamstrings",[
+  ["Biceps femoris (long head)","Leg curls "+tag("B1")+tag("D2")+", RDL "+tag("B2")+tag("D1"),4,"Deadlift"],
+  ["Biceps femoris (short head)","Leg curls "+tag("B1")+tag("D2"),2,"None. RDL does not train it"],
+  ["Semitendinosus","Leg curls "+tag("B1")+tag("D2")+", RDL "+tag("B2")+tag("D1"),4,"Deadlift"],
+  ["Semimembranosus","Leg curls "+tag("B1")+tag("D2")+", RDL "+tag("B2")+tag("D1"),4,"Deadlift"]]],
+ ["Calves",[
+  ["Gastrocnemius","Standing calf raises "+tag("A1")+tag("C2"),2,"Leg curls"],
+  ["Soleus","Seated calf raises "+tag("A2")+tag("D1"),2,"Standing calf raises"]]]
+];
+let mx="";
+M.forEach(([g,rows],i)=>{
+  mx+=`<tr class="grp"><td colspan="5">${i+1}. ${g}</td></tr>`;
+  rows.forEach(r=>{mx+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td class="t">${r[3]}</td><td><span class="pill ok">Met</span></td></tr>`;});
+});
+document.getElementById("matrix").innerHTML=mx;
+const F=[
+ ["Chest",["A1","A2"],["C1","C2"]],["Shoulders (any head)",["A1","B1","A2"],["C1","C2","D2"]],["Back",["B1","B2"],["D1","D2"]],
+ ["Biceps",["B1","B2"],["D1","D2"]],["Triceps",["A1","A2"],["C1","C2"]],["Forearms",["B1","B2"],["D1","D2"]],
+ ["Abs",["A1","B1","A2","B2"],["C1","D1","C2","D2"]],["Glutes",["B1","B2"],["C1","D1","C2"]],["Quadriceps",["A1","A2"],["C1","C2"]],
+ ["Hamstrings",["B1","B2"],["D1","D2"]],["Calves",["A1","A2"],["D1","C2"]]
+];
+document.getElementById("freq").innerHTML=F.map(([g,a,b])=>`<tr><td>${g}</td><td>${a.map(tag).join("")}</td><td class="num">${a.length}</td><td>${b.map(tag).join("")}</td><td class="num">${b.length}</td><td class="num"><strong>${a.length+b.length}</strong></td></tr>`).join("");
+const V=[
+ ["Chest",12,11,"10–15","Bench 4, dips 4, incline 4 (W1). Push-ups 3, incline 4, dips 4 (W2)."],
+ ["Shoulders",17,17,"front via presses + 6 side + 3 rear","Front 8, side 6, rear 3 each week. Rows add rear-delt work."],
+ ["Back",16,13,"10–15","Lats 7 (pull-ups 4, pulldowns 3) and rows 6 each week. Deadlift adds 3 lower-back sets in W1."],
+ ["Biceps",6,6,"6–10 direct","Plus indirect work from 4 pulling exercises per week."],
+ ["Triceps",6,6,"6–10 direct","Plus indirect work from presses, dips and push-ups."],
+ ["Forearms",4,4,"4–6","2 flexor sets and 2 extensor sets each week. Grip work adds more."],
+ ["Abs",12,12,"8–12","3 sets per session, 4 sessions per week."],
+ ["Glutes",9,12,"9–15","W1: deadlift, RDL, hip thrusts. W2: RDL, hip thrusts, lunges, abduction."],
+ ["Quadriceps",10,10,"10–15","Leg press 7 + leg extension 3 (W1). Leg press 4 + lunges 3 + leg extension 3 (W2)."],
+ ["Hamstrings",6,6,"6–10 direct","RDL 3 + leg curls 3 each week. Deadlift and lunges add indirect work."],
+ ["Calves",6,6,"6–10","3 gastrocnemius sets and 3 soleus sets each week."]
+];
+document.getElementById("vol").innerHTML=V.map(([g,a,b,t,n])=>`<tr><td>${g}</td><td class="num">${a}</td><td class="num">${b}</td><td style="min-width:150px"><span class="bar" style="width:${a/17*120}px"></span><br><span class="bar b" style="width:${b/17*120}px"></span></td><td class="t">${t}</td><td class="t">${n}</td></tr>`).join("");
+</script>
+
+</body></html>
